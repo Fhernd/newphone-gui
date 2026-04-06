@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RF07 — WhatsApp · NewPhone</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body
+    class="min-h-screen bg-slate-950 bg-[radial-gradient(ellipse_at_top,_#15803d26,_#020617)] text-slate-100 antialiased"
+  >
+    <header
+      class="sticky top-0 z-50 border-b border-white/10 bg-slate-950/80 backdrop-blur"
+    >
+      <div
+        class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3"
+      >
+        <a href="index.html" class="text-xl font-bold"
+          ><span
+            class="bg-gradient-to-r from-cyan-400 to-fuchsia-500 bg-clip-text text-transparent"
+            >NewPhone</span
+          ></a
+        >
+        <nav class="text-sm text-slate-300">
+          <a href="index.html" class="rounded-lg px-2 py-1 hover:bg-white/10"
+            >Inicio</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-lg px-4 py-12 text-center">
+      <p class="text-xs font-medium uppercase tracking-widest text-emerald-400">
+        RF07
+      </p>
+      <h1 class="mt-2 text-2xl font-bold text-white">Atención por WhatsApp</h1>
+      <p class="mt-3 text-sm text-slate-400">
+        Canal directo para consultas, confirmación de pedidos y soporte. El
+        enlace incluye un mensaje predefinido (modifica el número en el HTML
+        para tu negocio).
+      </p>
+
+      <div
+        class="mt-10 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-8"
+      >
+        <p class="text-2xl">💬</p>
+        <p class="mt-4 text-sm text-slate-300">
+          Número de ejemplo (Colombia): <strong>+57 300 123 4567</strong>
+        </p>
+        <a
+          id="wa"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-6 inline-flex items-center justify-center rounded-xl bg-emerald-500 px-8 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-900/40 hover:bg-emerald-400"
+        >
+          Abrir WhatsApp
+        </a>
+      </div>
+
+      <p class="mt-8 text-xs text-slate-500">
+        Requiere WhatsApp instalado o WhatsApp Web. Limitaciones propias del
+        enlace de WhatsApp API.
+      </p>
+    </main>
+
+    <script>
+      const phone = "573001234567";
+      const text = encodeURIComponent(
+        "Hola NewPhone, quiero información sobre mi pedido / producto."
+      );
+      document.getElementById("wa").href =
+        "https://wa.me/" + phone + "?text=" + text;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RF08 — Dirección de envío · NewPhone</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body
+    class="min-h-screen bg-slate-950 bg-[radial-gradient(ellipse_at_top,_#0f766e26,_#020617)] text-slate-100 antialiased"
+  >
+    <header
+      class="sticky top-0 z-50 border-b border-white/10 bg-slate-950/80 backdrop-blur"
+    >
+      <div
+        class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3"
+      >
+        <a href="index.html" class="text-xl font-bold"
+          ><span
+            class="bg-gradient-to-r from-cyan-400 to-fuchsia-500 bg-clip-text text-transparent"
+            >NewPhone</span
+          ></a
+        >
+        <nav class="text-sm text-slate-300">
+          <a href="carrito.html" class="rounded-lg px-2 py-1 hover:bg-white/10"
+            >Carrito</a
+          >
+          <a href="pago.html" class="rounded-lg px-2 py-1 hover:bg-white/10"
+            >Pago</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-2xl px-4 py-10">
+      <p class="text-xs font-medium uppercase tracking-widest text-teal-400">
+        RF08
+      </p>
+      <h1 class="text-2xl font-bold text-white">Selección de dirección de envío</h1>
+      <p class="mt-2 text-sm text-slate-400">
+        Direcciones guardadas, predeterminada, alta y edición (interfaz de
+        prototipo).
+      </p>
+
+      <section class="mt-8 space-y-3">
+        <h2 class="text-sm font-medium text-slate-300">Guardadas</h2>
+        <label
+          class="flex cursor-pointer items-start gap-3 rounded-xl border border-cyan-500/40 bg-cyan-500/10 p-4"
+        >
+          <input type="radio" name="addr" checked class="mt-1" />
+          <span>
+            <span class="font-medium text-white">Casa</span>
+            <span
+              class="ml-2 rounded bg-white/10 px-2 py-0.5 text-xs text-cyan-200"
+              >Predeterminada</span
+            >
+            <br />
+            <span class="text-sm text-slate-400"
+              >Calle 10 # 5-20, Pitalito, Huila</span
+            >
+          </span>
+        </label>
+        <label
+          class="flex cursor-pointer items-start gap-3 rounded-xl border border-white/10 bg-white/5 p-4 hover:bg-white/[0.07]"
+        >
+          <input type="radio" name="addr" class="mt-1" />
+          <span>
+            <span class="font-medium text-white">Oficina</span><br />
+            <span class="text-sm text-slate-400"
+              >Carrera 8 # 12-30, Neiva</span
+            >
+          </span>
+        </label>
+        <p class="text-right text-xs text-slate-500">
+          <button type="button" class="text-fuchsia-400 hover:underline">
+            Editar / eliminar
+          </button>
+          (mockup)
+        </p>
+      </section>
+
+      <section class="mt-10 rounded-2xl border border-white/10 bg-white/5 p-6">
+        <h2 class="text-sm font-medium text-slate-300">Nueva dirección</h2>
+        <form class="mt-4 space-y-3" onsubmit="event.preventDefault();">
+          <input
+            required
+            placeholder="Ciudad / municipio"
+            class="w-full rounded-lg border border-white/10 bg-slate-900/80 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-violet-500/50"
+          />
+          <input
+            required
+            placeholder="Dirección completa"
+            class="w-full rounded-lg border border-white/10 bg-slate-900/80 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-violet-500/50"
+          />
+          <input
+            placeholder="Barrio / referencia"
+            class="w-full rounded-lg border border-white/10 bg-slate-900/80 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-violet-500/50"
+          />
+          <input
+            required
+            placeholder="Teléfono de contacto"
+            class="w-full rounded-lg border border-white/10 bg-slate-900/80 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-violet-500/50"
+          />
+          <label class="flex items-center gap-2 text-sm text-slate-400">
+            <input type="checkbox" /> Guardar como predeterminada
+          </label>
+          <button
+            type="submit"
+            class="rounded-xl bg-gradient-to-r from-teal-500 to-cyan-600 px-5 py-2.5 text-sm font-semibold text-white hover:brightness-110"
+          >
+            Guardar dirección
+          </button>
+        </form>
+      </section>
+
+      <div class="mt-8 flex justify-end">
+        <a
+          href="pago.html"
+          class="rounded-xl bg-gradient-to-r from-cyan-500 to-violet-600 px-6 py-2.5 text-sm font-semibold text-white hover:brightness-110"
+          >Ir a pago</a
+        >
+      </div>
+    </main>
+  </body>
+</html>

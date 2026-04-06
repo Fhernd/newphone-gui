@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RF14 — Admin · Pedidos · NewPhone</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body
+    class="min-h-screen bg-slate-950 bg-[radial-gradient(ellipse_at_top,_#78350f33,_#020617)] text-slate-100 antialiased"
+  >
+    <header
+      class="sticky top-0 z-50 border-b border-amber-500/20 bg-slate-950/90 backdrop-blur"
+    >
+      <div
+        class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3"
+      >
+        <a href="index.html" class="text-xl font-bold"
+          ><span class="text-amber-200">NewPhone</span>
+          <span class="text-slate-500">· Admin</span></a
+        >
+        <nav class="flex flex-wrap gap-2 text-sm text-slate-300">
+          <a
+            href="admin-productos.html"
+            class="rounded-lg px-2 py-1 hover:bg-white/10"
+            >Productos</a
+          >
+          <a
+            href="admin-reportes.html"
+            class="rounded-lg px-2 py-1 hover:bg-white/10"
+            >Reportes</a
+          >
+          <a href="index.html" class="rounded-lg px-2 py-1 hover:bg-white/10"
+            >Tienda</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-6xl px-4 py-10">
+      <p class="text-xs font-medium uppercase tracking-widest text-amber-400">
+        RF14
+      </p>
+      <h1 class="text-2xl font-bold text-white">Gestión de pedidos</h1>
+      <p class="mt-1 text-sm text-slate-400">
+        Listado, detalle, búsqueda y cambio de estado (pendiente, enviado,
+        entregado, cancelado).
+      </p>
+
+      <div class="mt-6 flex flex-wrap gap-2">
+        <input
+          type="search"
+          placeholder="Buscar por número o cliente..."
+          class="min-w-[200px] flex-1 rounded-lg border border-white/10 bg-slate-900/80 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-amber-500/40"
+        />
+        <select
+          class="rounded-lg border border-white/10 bg-slate-900/80 px-3 py-2 text-sm outline-none"
+        >
+          <option>Todos los estados</option>
+          <option>Pendiente</option>
+          <option>Enviado</option>
+          <option>Entregado</option>
+          <option>Cancelado</option>
+        </select>
+      </div>
+
+      <div class="mt-6 overflow-hidden rounded-2xl border border-white/10">
+        <table class="w-full text-left text-sm">
+          <thead class="border-b border-white/10 bg-slate-900/70 text-slate-400">
+            <tr>
+              <th class="px-4 py-3">Pedido</th>
+              <th class="px-4 py-3">Cliente</th>
+              <th class="px-4 py-3">Total</th>
+              <th class="px-4 py-3">Estado</th>
+              <th class="px-4 py-3">Acciones</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/5">
+            <tr>
+              <td class="px-4 py-3 font-mono text-cyan-200">NP-2026-0042</td>
+              <td class="px-4 py-3">María G.</td>
+              <td class="px-4 py-3">$ 1.299.000</td>
+              <td class="px-4 py-3">
+                <select
+                  class="rounded border border-white/10 bg-slate-900 px-2 py-1 text-xs"
+                >
+                  <option>Pendiente</option>
+                  <option selected>Enviado</option>
+                  <option>Entregado</option>
+                  <option>Cancelado</option>
+                </select>
+              </td>
+              <td class="px-4 py-3">
+                <button type="button" class="text-cyan-400 hover:underline">
+                  Detalle
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-mono text-cyan-200">NP-2026-0038</td>
+              <td class="px-4 py-3">Andrés P.</td>
+              <td class="px-4 py-3">$ 459.900</td>
+              <td class="px-4 py-3">
+                <select
+                  class="rounded border border-white/10 bg-slate-900 px-2 py-1 text-xs"
+                >
+                  <option selected>Pendiente</option>
+                  <option>Enviado</option>
+                  <option>Entregado</option>
+                  <option>Cancelado</option>
+                </select>
+              </td>
+              <td class="px-4 py-3">
+                <button type="button" class="text-cyan-400 hover:underline">
+                  Detalle
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </body>
+</html>

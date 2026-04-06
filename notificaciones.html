@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RF15 — Notificaciones · NewPhone</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body
+    class="min-h-screen bg-slate-950 bg-[radial-gradient(ellipse_at_top,_#4f46e526,_#020617)] text-slate-100 antialiased"
+  >
+    <header
+      class="sticky top-0 z-50 border-b border-white/10 bg-slate-950/80 backdrop-blur"
+    >
+      <div
+        class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3"
+      >
+        <a href="index.html" class="text-xl font-bold"
+          ><span
+            class="bg-gradient-to-r from-cyan-400 to-fuchsia-500 bg-clip-text text-transparent"
+            >NewPhone</span
+          ></a
+        >
+        <nav class="text-sm text-slate-300">
+          <a href="index.html" class="rounded-lg px-2 py-1 hover:bg-white/10"
+            >Inicio</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-2xl px-4 py-10">
+      <p class="text-xs font-medium uppercase tracking-widest text-indigo-400">
+        RF15
+      </p>
+      <h1 class="text-2xl font-bold text-white">Notificaciones</h1>
+      <p class="mt-2 text-sm text-slate-400">
+        Alertas de pedido, confirmaciones y promociones. Historial visible en la
+        misma vista.
+      </p>
+
+      <ul class="mt-8 space-y-3">
+        <li
+          class="flex gap-4 rounded-xl border border-cyan-500/30 bg-cyan-500/10 p-4"
+        >
+          <span class="text-xl">📦</span>
+          <div>
+            <p class="font-medium text-white">Tu pedido NP-2026-0042 está en camino</p>
+            <p class="mt-1 text-slate-400 text-sm">
+              Cambio de estado: en tránsito. Toca para ver seguimiento.
+            </p>
+            <p class="mt-2 text-xs text-slate-500">Hace 2 horas</p>
+          </div>
+        </li>
+        <li class="flex gap-4 rounded-xl border border-white/10 bg-white/5 p-4">
+          <span class="text-xl">✓</span>
+          <div>
+            <p class="font-medium text-white">Compra confirmada</p>
+            <p class="mt-1 text-slate-400 text-sm">
+              Recibimos tu pago. Prepararemos el envío pronto.
+            </p>
+            <p class="mt-2 text-xs text-slate-500">Ayer</p>
+          </div>
+        </li>
+        <li class="flex gap-4 rounded-xl border border-white/10 bg-white/5 p-4">
+          <span class="text-xl">✨</span>
+          <div>
+            <p class="font-medium text-white">Promoción: accesorios -15%</p>
+            <p class="mt-1 text-slate-400 text-sm">
+              Válido hasta fin de mes en categoría accesorios.
+            </p>
+            <p class="mt-2 text-xs text-slate-500">Hace 3 días</p>
+          </div>
+        </li>
+      </ul>
+      <p class="mt-8 text-center text-xs text-slate-500">
+        En producción: correo, push o SMS según preferencias del usuario.
+      </p>
+    </main>
+  </body>
+</html>

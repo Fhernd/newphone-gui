@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RF12 · RF04 — Catálogo · NewPhone</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body
+    class="min-h-screen bg-slate-950 bg-[radial-gradient(ellipse_at_top,_#0e749026,_#020617)] text-slate-100 antialiased"
+  >
+    <header
+      class="sticky top-0 z-50 border-b border-white/10 bg-slate-950/80 backdrop-blur"
+    >
+      <div
+        class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3"
+      >
+        <a href="index.html" class="text-xl font-bold"
+          ><span
+            class="bg-gradient-to-r from-cyan-400 to-fuchsia-500 bg-clip-text text-transparent"
+            >NewPhone</span
+          ></a
+        >
+        <div
+          class="flex w-full max-w-md flex-1 items-center gap-2 md:w-auto md:max-w-xl"
+        >
+          <input
+            type="search"
+            id="q"
+            placeholder="Buscar por nombre..."
+            class="w-full rounded-lg border border-white/10 bg-slate-900/90 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-cyan-500/50"
+          />
+        </div>
+        <nav class="flex flex-wrap gap-2 text-sm">
+          <a href="carrito.html" class="rounded-lg px-2 py-1 hover:bg-white/10"
+            >Carrito</a
+          >
+          <a href="favoritos.html" class="rounded-lg px-2 py-1 hover:bg-white/10"
+            >Favoritos</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-6xl px-4 py-8">
+      <p class="text-xs font-medium uppercase tracking-widest text-cyan-400">
+        RF12 · RF04
+      </p>
+      <h1 class="text-2xl font-bold text-white">Catálogo y buscador</h1>
+      <p class="mt-1 text-sm text-slate-400">
+        Filtrar por categoría y buscar por nombre (demo en el navegador).
+      </p>
+
+      <div
+        id="cats"
+        class="mt-6 flex flex-wrap gap-2"
+        role="group"
+        aria-label="Categorías"
+      >
+        <button
+          type="button"
+          data-cat="all"
+          class="cat-btn rounded-full border border-cyan-500/50 bg-cyan-500/20 px-4 py-1.5 text-sm text-cyan-100"
+        >
+          Todas
+        </button>
+        <button
+          type="button"
+          data-cat="smartphones"
+          class="cat-btn rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-sm hover:bg-white/10"
+        >
+          Smartphones
+        </button>
+        <button
+          type="button"
+          data-cat="accesorios"
+          class="cat-btn rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-sm hover:bg-white/10"
+        >
+          Accesorios
+        </button>
+        <button
+          type="button"
+          data-cat="audio"
+          class="cat-btn rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-sm hover:bg-white/10"
+        >
+          Audio
+        </button>
+      </div>
+
+      <div
+        id="grid"
+        class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+      ></div>
+      <p id="empty" class="mt-8 hidden text-center text-slate-500">
+        No hay resultados para tu búsqueda.
+      </p>
+    </main>
+
+    <script>
+      const products = [
+        {
+          id: "p1",
+          name: "Nova X1",
+          cat: "smartphones",
+          price: 1299000,
+          badge: "Nuevo",
+        },
+        {
+          id: "p2",
+          name: "Auriculares Pulse",
+          cat: "audio",
+          price: 189900,
+        },
+        {
+          id: "p3",
+          name: "Funda Shield",
+          cat: "accesorios",
+          price: 45900,
+        },
+        {
+          id: "p4",
+          name: "Nova Lite",
+          cat: "smartphones",
+          price: 799000,
+        },
+      ];
+
+      let activeCat = "all";
+      const grid = document.getElementById("grid");
+      const empty = document.getElementById("empty");
+      const q = document.getElementById("q");
+
+      function money(n) {
+        return new Intl.NumberFormat("es-CO", {
+          style: "currency",
+          currency: "COP",
+          maximumFractionDigits: 0,
+        }).format(n);
+      }
+
+      function render() {
+        const term = (q.value || "").toLowerCase().trim();
+        const list = products.filter((p) => {
+          const okCat = activeCat === "all" || p.cat === activeCat;
+          const okName =
+            !term || p.name.toLowerCase().includes(term);
+          return okCat && okName;
+        });
+        grid.innerHTML = "";
+        if (!list.length) {
+          empty.classList.remove("hidden");
+          return;
+        }
+        empty.classList.add("hidden");
+        list.forEach((p) => {
+          const a = document.createElement("a");
+          a.href = "producto.html?id=" + encodeURIComponent(p.id);
+          a.className =
+            "block rounded-2xl border border-white/10 bg-white/5 p-4 transition hover:border-violet-500/40 hover:bg-white/[0.07]";
+          a.innerHTML =
+            '<div class="flex h-36 items-center justify-center rounded-xl bg-gradient-to-br from-slate-800 to-slate-900 text-4xl">📱</div>' +
+            (p.badge
+              ? '<span class="mt-3 inline-block rounded-full bg-fuchsia-500/20 px-2 py-0.5 text-xs text-fuchsia-200">' +
+                p.badge +
+                "</span>"
+              : "") +
+            '<h2 class="mt-2 font-semibold text-white">' +
+            p.name +
+            "</h2>" +
+            '<p class="mt-1 text-sm text-cyan-300">' +
+            money(p.price) +
+            "</p>" +
+            '<p class="mt-2 text-xs uppercase tracking-wide text-slate-500">' +
+            p.cat +
+            "</p>";
+          grid.appendChild(a);
+        });
+      }
+
+      document.querySelectorAll(".cat-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeCat = btn.dataset.cat;
+          document.querySelectorAll(".cat-btn").forEach((b) => {
+            b.className =
+              "cat-btn rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-sm hover:bg-white/10";
+          });
+          btn.className =
+            "cat-btn rounded-full border border-cyan-500/50 bg-cyan-500/20 px-4 py-1.5 text-sm text-cyan-100";
+          render();
+        });
+      });
+      q.addEventListener("input", render);
+      render();
+    </script>
+  </body>
+</html>

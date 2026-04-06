@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RF02 · RF13 — Producto · NewPhone</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body
+    class="min-h-screen bg-slate-950 bg-[radial-gradient(ellipse_at_top,_#86198f26,_#020617)] text-slate-100 antialiased"
+  >
+    <header
+      class="sticky top-0 z-50 border-b border-white/10 bg-slate-950/80 backdrop-blur"
+    >
+      <div
+        class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3"
+      >
+        <a href="index.html" class="text-xl font-bold"
+          ><span
+            class="bg-gradient-to-r from-cyan-400 to-fuchsia-500 bg-clip-text text-transparent"
+            >NewPhone</span
+          ></a
+        >
+        <nav class="flex gap-2 text-sm text-slate-300">
+          <a href="catalogo.html" class="rounded-lg px-2 py-1 hover:bg-white/10"
+            >Catálogo</a
+          >
+          <a href="carrito.html" class="rounded-lg px-2 py-1 hover:bg-white/10"
+            >Carrito</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-4xl px-4 py-10">
+      <p class="text-xs font-medium uppercase tracking-widest text-violet-400">
+        RF02 · RF13
+      </p>
+      <h1 id="title" class="mt-1 text-2xl font-bold text-white">
+        Selección de producto
+      </h1>
+
+      <div class="mt-8 grid gap-8 md:grid-cols-2">
+        <div
+          class="flex aspect-square items-center justify-center rounded-2xl border border-white/10 bg-gradient-to-br from-slate-800 to-slate-900 text-8xl"
+        >
+          📱
+        </div>
+        <div class="space-y-4">
+          <p id="price" class="text-2xl font-semibold text-cyan-300"></p>
+          <p class="text-sm text-slate-400">
+            Stock disponible (mockup). Elige color y capacidad antes de añadir
+            al carrito.
+          </p>
+
+          <div>
+            <p class="text-sm font-medium text-slate-300">Color</p>
+            <div id="colors" class="mt-2 flex flex-wrap gap-2"></div>
+          </div>
+          <div>
+            <p class="text-sm font-medium text-slate-300">Capacidad</p>
+            <div id="storages" class="mt-2 flex flex-wrap gap-2"></div>
+          </div>
+
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button
+              type="button"
+              id="btnCart"
+              class="rounded-xl bg-gradient-to-r from-cyan-500 to-violet-600 px-5 py-2.5 text-sm font-semibold text-white hover:brightness-110"
+            >
+              Añadir al carrito
+            </button>
+            <button
+              type="button"
+              id="btnFav"
+              class="rounded-xl border border-fuchsia-500/40 px-5 py-2.5 text-sm font-semibold text-fuchsia-200 hover:bg-fuchsia-500/10"
+            >
+              ♡ Favorito
+            </button>
+          </div>
+          <p id="msg" class="text-sm text-emerald-400"></p>
+        </div>
+      </div>
+
+      <section class="mt-14 border-t border-white/10 pt-10">
+        <h2 class="text-lg font-semibold text-white">
+          Calificación y comentarios (RF13)
+        </h2>
+        <p class="mt-1 text-sm text-slate-400">
+          Reseñas de ejemplo; en producción solo compradores verificados.
+        </p>
+        <div class="mt-4 flex items-center gap-2 text-amber-400">
+          ★★★★☆ <span class="text-sm text-slate-400">4.2 (128 opiniones)</span>
+        </div>
+        <ul class="mt-6 space-y-4">
+          <li class="rounded-xl border border-white/10 bg-white/5 p-4">
+            <p class="text-sm text-amber-400">★★★★★</p>
+            <p class="mt-1 text-slate-200">
+              «Excelente relación calidad-precio. Envío rápido.»
+            </p>
+            <p class="mt-2 text-xs text-slate-500">María · hace 3 días</p>
+          </li>
+          <li class="rounded-xl border border-white/10 bg-white/5 p-4">
+            <p class="text-sm text-amber-400">★★★★☆</p>
+            <p class="mt-1 text-slate-200">
+              «Buen equipo; la cámara cumple en exteriores.»
+            </p>
+            <p class="mt-2 text-xs text-slate-500">Andrés · hace 1 semana</p>
+          </li>
+        </ul>
+        <div class="mt-6 rounded-xl border border-dashed border-white/20 p-4">
+          <p class="text-sm font-medium text-slate-300">Tu calificación</p>
+          <div class="mt-2 flex gap-1 text-2xl text-slate-600" id="stars">
+            <button type="button" data-s="1" class="star hover:text-amber-400">
+              ★
+            </button>
+            <button type="button" data-s="2" class="star hover:text-amber-400">
+              ★
+            </button>
+            <button type="button" data-s="3" class="star hover:text-amber-400">
+              ★
+            </button>
+            <button type="button" data-s="4" class="star hover:text-amber-400">
+              ★
+            </button>
+            <button type="button" data-s="5" class="star hover:text-amber-400">
+              ★
+            </button>
+          </div>
+          <textarea
+            rows="3"
+            class="mt-3 w-full rounded-lg border border-white/10 bg-slate-900/80 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-violet-500/50"
+            placeholder="Escribe un comentario (solo prototipo)..."
+          ></textarea>
+          <button
+            type="button"
+            class="mt-2 rounded-lg bg-white/10 px-4 py-2 text-sm hover:bg-white/15"
+          >
+            Enviar comentario
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <script src="js/mockup.js"></script>
+    <script>
+      const catalog = {
+        p1: { name: "Nova X1", price: 1299000 },
+        p2: { name: "Auriculares Pulse", price: 189900 },
+        p3: { name: "Funda Shield", price: 45900 },
+        p4: { name: "Nova Lite", price: 799000 },
+      };
+      const params = new URLSearchParams(location.search);
+      const id = params.get("id") || "p1";
+      const product = catalog[id] || catalog.p1;
+
+      const colors = ["Negro", "Azul", "Violeta"];
+      const storages = ["128 GB", "256 GB"];
+      let color = colors[0];
+      let storage = storages[0];
+
+      document.getElementById("title").textContent = product.name;
+      document.getElementById("price").textContent = new Intl.NumberFormat(
+        "es-CO",
+        { style: "currency", currency: "COP", maximumFractionDigits: 0 }
+      ).format(product.price);
+
+      function chip(label, active, onClick) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.textContent = label;
+        b.className = active
+          ? "rounded-lg border border-cyan-500/50 bg-cyan-500/20 px-3 py-1.5 text-sm text-cyan-100"
+          : "rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-sm hover:bg-white/10";
+        b.addEventListener("click", onClick);
+        return b;
+      }
+
+      const elC = document.getElementById("colors");
+      const elS = document.getElementById("storages");
+      function renderOpts() {
+        elC.innerHTML = "";
+        elS.innerHTML = "";
+        colors.forEach((c) =>
+          elC.appendChild(
+            chip(c, c === color, () => {
+              color = c;
+              renderOpts();
+            })
+          )
+        );
+        storages.forEach((s) =>
+          elS.appendChild(
+            chip(s, s === storage, () => {
+              storage = s;
+              renderOpts();
+            })
+          )
+        );
+      }
+      renderOpts();
+
+      function variantStr() {
+        return color + " · " + storage;
+      }
+
+      document.getElementById("btnCart").addEventListener("click", () => {
+        NewPhoneStore.addToCart({
+          id,
+          name: product.name,
+          price: product.price,
+          variant: variantStr(),
+        });
+        const m = document.getElementById("msg");
+        m.textContent = "Producto añadido al carrito (" + variantStr() + ").";
+      });
+
+      function refreshFav() {
+        const on = NewPhoneStore.isFavorite(id);
+        document.getElementById("btnFav").textContent = on
+          ? "♥ En favoritos"
+          : "♡ Favorito";
+      }
+      document.getElementById("btnFav").addEventListener("click", () => {
+        NewPhoneStore.toggleFavorite(id);
+        refreshFav();
+      });
+      refreshFav();
+
+      let rating = 0;
+      document.querySelectorAll(".star").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          rating = +btn.dataset.s;
+          document.querySelectorAll(".star").forEach((s, i) => {
+            s.classList.toggle("text-amber-400", i < rating);
+            s.classList.toggle("text-slate-600", i >= rating);
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

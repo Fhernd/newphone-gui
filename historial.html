@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RF11 — Historial de compras · NewPhone</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body
+    class="min-h-screen bg-slate-950 bg-[radial-gradient(ellipse_at_top,_#0369a126,_#020617)] text-slate-100 antialiased"
+  >
+    <header
+      class="sticky top-0 z-50 border-b border-white/10 bg-slate-950/80 backdrop-blur"
+    >
+      <div
+        class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3"
+      >
+        <a href="index.html" class="text-xl font-bold"
+          ><span
+            class="bg-gradient-to-r from-cyan-400 to-fuchsia-500 bg-clip-text text-transparent"
+            >NewPhone</span
+          ></a
+        >
+        <nav class="text-sm text-slate-300">
+          <a href="seguimiento.html" class="rounded-lg px-2 py-1 hover:bg-white/10"
+            >Seguimiento</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-4xl px-4 py-10">
+      <p class="text-xs font-medium uppercase tracking-widest text-cyan-400">
+        RF11
+      </p>
+      <h1 class="text-2xl font-bold text-white">Historial de compras</h1>
+      <p class="mt-2 text-sm text-slate-400">
+        Lista de compras con fecha, estado y acceso a detalle (datos de ejemplo).
+      </p>
+
+      <div class="mt-8 overflow-hidden rounded-2xl border border-white/10">
+        <table class="w-full text-left text-sm">
+          <thead class="border-b border-white/10 bg-slate-900/60 text-slate-400">
+            <tr>
+              <th class="px-4 py-3">Pedido</th>
+              <th class="px-4 py-3">Fecha</th>
+              <th class="px-4 py-3">Total</th>
+              <th class="px-4 py-3">Estado</th>
+              <th class="px-4 py-3"></th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/5">
+            <tr>
+              <td class="px-4 py-3 font-mono text-cyan-200">NP-2026-0042</td>
+              <td class="px-4 py-3 text-slate-400">02/04/2026</td>
+              <td class="px-4 py-3">$ 1.299.000</td>
+              <td class="px-4 py-3">
+                <span
+                  class="rounded-full bg-amber-500/20 px-2 py-0.5 text-xs text-amber-200"
+                  >En tránsito</span
+                >
+              </td>
+              <td class="px-4 py-3">
+                <a href="seguimiento.html" class="text-violet-400 hover:underline"
+                  >Ver</a
+                >
+              </td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-mono text-cyan-200">NP-2026-0011</td>
+              <td class="px-4 py-3 text-slate-400">15/03/2026</td>
+              <td class="px-4 py-3">$ 189.900</td>
+              <td class="px-4 py-3">
+                <span
+                  class="rounded-full bg-emerald-500/20 px-2 py-0.5 text-xs text-emerald-200"
+                  >Entregado</span
+                >
+              </td>
+              <td class="px-4 py-3">
+                <a href="producto.html?id=p2" class="text-violet-400 hover:underline"
+                  >Producto</a
+                >
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </body>
+</html>

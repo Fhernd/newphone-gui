@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RF05 — Carrito · NewPhone</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body
+    class="min-h-screen bg-slate-950 bg-[radial-gradient(ellipse_at_top,_#be185d1a,_#020617)] text-slate-100 antialiased"
+  >
+    <header
+      class="sticky top-0 z-50 border-b border-white/10 bg-slate-950/80 backdrop-blur"
+    >
+      <div
+        class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3"
+      >
+        <a href="index.html" class="text-xl font-bold"
+          ><span
+            class="bg-gradient-to-r from-cyan-400 to-fuchsia-500 bg-clip-text text-transparent"
+            >NewPhone</span
+          ></a
+        >
+        <nav class="flex gap-2 text-sm text-slate-300">
+          <a href="catalogo.html" class="rounded-lg px-2 py-1 hover:bg-white/10"
+            >Catálogo</a
+          >
+          <a href="envio.html" class="rounded-lg px-2 py-1 hover:bg-white/10"
+            >Envío</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-3xl px-4 py-10">
+      <p class="text-xs font-medium uppercase tracking-widest text-fuchsia-400">
+        RF05
+      </p>
+      <h1 class="text-2xl font-bold text-white">Carrito de compras</h1>
+      <p class="mt-1 text-sm text-slate-400">
+        Agregar, modificar cantidades y eliminar. Total calculado en el
+        navegador (demo).
+      </p>
+
+      <div
+        id="box"
+        class="mt-8 overflow-hidden rounded-2xl border border-white/10 bg-white/5"
+      >
+        <table class="w-full text-left text-sm">
+          <thead class="border-b border-white/10 bg-slate-900/50 text-slate-400">
+            <tr>
+              <th class="px-4 py-3 font-medium">Producto</th>
+              <th class="px-4 py-3 font-medium">Variante</th>
+              <th class="px-4 py-3 font-medium">Cant.</th>
+              <th class="px-4 py-3 font-medium">Subtotal</th>
+              <th class="px-4 py-3"></th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+        <p
+          id="empty"
+          class="hidden px-4 py-10 text-center text-slate-500"
+        >
+          El carrito está vacío.
+          <a class="text-cyan-400 hover:underline" href="catalogo.html"
+            >Ir al catálogo</a
+          >
+        </p>
+      </div>
+
+      <div
+        class="mt-6 flex flex-col items-end gap-4 border-t border-white/10 pt-6"
+      >
+        <p class="text-lg">
+          Total:
+          <span id="total" class="font-bold text-cyan-300"></span>
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <button
+            type="button"
+            id="seed"
+            class="rounded-lg border border-white/15 px-4 py-2 text-sm text-slate-300 hover:bg-white/5"
+          >
+            Añadir ítem de prueba
+          </button>
+          <a
+            href="envio.html"
+            class="rounded-xl bg-gradient-to-r from-cyan-500 to-violet-600 px-6 py-2.5 text-sm font-semibold text-white hover:brightness-110"
+            >Continuar a envío</a
+          >
+        </div>
+      </div>
+    </main>
+
+    <script src="js/mockup.js"></script>
+    <script>
+      const fmt = (n) =>
+        new Intl.NumberFormat("es-CO", {
+          style: "currency",
+          currency: "COP",
+          maximumFractionDigits: 0,
+        }).format(n);
+
+      function render() {
+        const cart = NewPhoneStore.getCart();
+        const tbody = document.getElementById("tbody");
+        const empty = document.getElementById("empty");
+        const box = document.getElementById("box").querySelector("table");
+        tbody.innerHTML = "";
+        if (!cart.length) {
+          box.classList.add("hidden");
+          empty.classList.remove("hidden");
+          document.getElementById("total").textContent = fmt(0);
+          return;
+        }
+        box.classList.remove("hidden");
+        empty.classList.add("hidden");
+        cart.forEach((line) => {
+          const tr = document.createElement("tr");
+          tr.className = "border-b border-white/5";
+          const sub = line.price * line.qty;
+          tr.innerHTML =
+            "<td class='px-4 py-3 text-white'>" +
+            line.name +
+            "</td>" +
+            "<td class='px-4 py-3 text-slate-400'>" +
+            line.variant +
+            "</td>" +
+            "<td class='px-4 py-3'>" +
+            "<div class='flex items-center gap-2'>" +
+            "<button type='button' class='qty rounded bg-white/10 px-2 py-0.5' data-d='-1'>−</button>" +
+            "<span>" +
+            line.qty +
+            "</span>" +
+            "<button type='button' class='qty rounded bg-white/10 px-2 py-0.5' data-d='1'>+</button>" +
+            "</div></td>" +
+            "<td class='px-4 py-3 text-cyan-200'>" +
+            fmt(sub) +
+            "</td>" +
+            "<td class='px-4 py-3'><button type='button' class='text-fuchsia-400 hover:underline rm'>Quitar</button></td>";
+          tr.querySelectorAll(".qty").forEach((b) => {
+            b.addEventListener("click", () => {
+              const d = +b.dataset.d;
+              NewPhoneStore.updateQty(line.id, line.variant, line.qty + d);
+              render();
+            });
+          });
+          tr.querySelector(".rm").addEventListener("click", () => {
+            NewPhoneStore.removeLine(line.id, line.variant);
+            render();
+          });
+          tbody.appendChild(tr);
+        });
+        document.getElementById("total").textContent = fmt(
+          NewPhoneStore.cartTotal()
+        );
+      }
+
+      document.getElementById("seed").addEventListener("click", () => {
+        NewPhoneStore.addToCart({
+          id: "demo",
+          name: "Producto demo",
+          price: 99000,
+          variant: "Único",
+          qty: 1,
+        });
+        render();
+      });
+
+      window.addEventListener("newphone:cart", render);
+      render();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RF06 — Métodos de pago · NewPhone</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body
+    class="min-h-screen bg-slate-950 bg-[radial-gradient(ellipse_at_top,_#1d4ed826,_#020617)] text-slate-100 antialiased"
+  >
+    <header
+      class="sticky top-0 z-50 border-b border-white/10 bg-slate-950/80 backdrop-blur"
+    >
+      <div
+        class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3"
+      >
+        <a href="index.html" class="text-xl font-bold"
+          ><span
+            class="bg-gradient-to-r from-cyan-400 to-fuchsia-500 bg-clip-text text-transparent"
+            >NewPhone</span
+          ></a
+        >
+        <nav class="text-sm text-slate-300">
+          <a href="carrito.html" class="rounded-lg px-2 py-1 hover:bg-white/10"
+            >Carrito</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-lg px-4 py-10">
+      <p class="text-xs font-medium uppercase tracking-widest text-violet-400">
+        RF06
+      </p>
+      <h1 class="text-2xl font-bold text-white">Métodos de pago</h1>
+      <p class="mt-2 text-sm text-slate-400">
+        Selecciona un método, valida datos y confirma (simulación de
+        procesamiento).
+      </p>
+
+      <form
+        class="mt-8 space-y-4"
+        id="payForm"
+        onsubmit="event.preventDefault(); document.getElementById('res').classList.remove('hidden');"
+      >
+        <fieldset class="space-y-3 rounded-2xl border border-white/10 bg-white/5 p-5">
+          <legend class="px-1 text-sm font-medium text-slate-300">
+            Opciones disponibles
+          </legend>
+          <label
+            class="flex cursor-pointer items-center gap-3 rounded-xl border border-white/10 p-3 hover:bg-white/5"
+          >
+            <input type="radio" name="method" value="card" class="text-cyan-500" required />
+            <span>Tarjeta débito / crédito</span>
+          </label>
+          <label
+            class="flex cursor-pointer items-center gap-3 rounded-xl border border-white/10 p-3 hover:bg-white/5"
+          >
+            <input type="radio" name="method" value="transfer" class="text-cyan-500" />
+            <span>Transferencia bancaria (PSE)</span>
+          </label>
+          <label
+            class="flex cursor-pointer items-center gap-3 rounded-xl border border-white/10 p-3 hover:bg-white/5"
+          >
+            <input type="radio" name="method" value="cod" class="text-cyan-500" />
+            <span>Contra entrega</span>
+          </label>
+        </fieldset>
+
+        <div
+          id="cardFields"
+          class="space-y-3 rounded-2xl border border-white/10 bg-slate-900/40 p-5"
+        >
+          <p class="text-sm text-slate-400">Datos de tarjeta (mockup)</p>
+          <input
+            placeholder="Número de tarjeta"
+            pattern="[0-9 ]{12,}"
+            class="w-full rounded-lg border border-white/10 bg-slate-950/80 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-cyan-500/50"
+          />
+          <div class="grid grid-cols-2 gap-2">
+            <input
+              placeholder="MM/AA"
+              class="rounded-lg border border-white/10 bg-slate-950/80 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-cyan-500/50"
+            />
+            <input
+              placeholder="CVV"
+              class="rounded-lg border border-white/10 bg-slate-950/80 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-cyan-500/50"
+            />
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full rounded-xl bg-gradient-to-r from-cyan-500 to-violet-600 py-3 text-sm font-semibold text-white hover:brightness-110"
+        >
+          Confirmar pago
+        </button>
+      </form>
+
+      <div
+        id="res"
+        class="mt-6 hidden rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-200"
+      >
+        Pago procesado correctamente (demostración). En producción se integraría
+        con la pasarela y normativa colombiana.
+      </div>
+    </main>
+
+    <script>
+      const form = document.getElementById("payForm");
+      const cardBlock = document.getElementById("cardFields");
+      form.addEventListener("change", () => {
+        const m = form.querySelector('input[name="method"]:checked');
+        if (m && m.value === "card") cardBlock.classList.remove("opacity-50");
+        else cardBlock.classList.add("opacity-50");
+      });
+    </script>
+  </body>
+</html>

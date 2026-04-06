@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RF03 — Admin · Productos · NewPhone</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body
+    class="min-h-screen bg-slate-950 bg-[radial-gradient(ellipse_at_top,_#78350f33,_#020617)] text-slate-100 antialiased"
+  >
+    <header
+      class="sticky top-0 z-50 border-b border-amber-500/20 bg-slate-950/90 backdrop-blur"
+    >
+      <div
+        class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3"
+      >
+        <a href="index.html" class="text-xl font-bold"
+          ><span class="text-amber-200">NewPhone</span>
+          <span class="text-slate-500">· Admin</span></a
+        >
+        <nav class="flex flex-wrap gap-2 text-sm text-slate-300">
+          <a
+            href="admin-pedidos.html"
+            class="rounded-lg px-2 py-1 hover:bg-white/10"
+            >Pedidos</a
+          >
+          <a
+            href="admin-reportes.html"
+            class="rounded-lg px-2 py-1 hover:bg-white/10"
+            >Reportes</a
+          >
+          <a href="index.html" class="rounded-lg px-2 py-1 hover:bg-white/10"
+            >Tienda</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-6xl px-4 py-10">
+      <p class="text-xs font-medium uppercase tracking-widest text-amber-400">
+        RF03
+      </p>
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 class="text-2xl font-bold text-white">Gestión de productos</h1>
+          <p class="mt-1 text-sm text-slate-400">
+            Añadir, editar y eliminar. Acceso restringido (mockup).
+          </p>
+        </div>
+        <button
+          type="button"
+          class="rounded-xl bg-amber-600 px-4 py-2 text-sm font-semibold text-white hover:bg-amber-500"
+        >
+          + Nuevo producto
+        </button>
+      </div>
+
+      <div class="mt-8 overflow-hidden rounded-2xl border border-white/10">
+        <table class="w-full text-left text-sm">
+          <thead class="border-b border-white/10 bg-slate-900/70 text-slate-400">
+            <tr>
+              <th class="px-4 py-3">SKU</th>
+              <th class="px-4 py-3">Nombre</th>
+              <th class="px-4 py-3">Categoría</th>
+              <th class="px-4 py-3">Precio</th>
+              <th class="px-4 py-3">Stock</th>
+              <th class="px-4 py-3"></th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/5">
+            <tr>
+              <td class="px-4 py-3 font-mono text-slate-400">NP-P1</td>
+              <td class="px-4 py-3 text-white">Nova X1</td>
+              <td class="px-4 py-3">Smartphones</td>
+              <td class="px-4 py-3">$ 1.299.000</td>
+              <td class="px-4 py-3">24</td>
+              <td class="px-4 py-3 space-x-2">
+                <button type="button" class="text-cyan-400 hover:underline">
+                  Editar
+                </button>
+                <button type="button" class="text-red-400/90 hover:underline">
+                  Eliminar
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-mono text-slate-400">NP-A1</td>
+              <td class="px-4 py-3 text-white">Auriculares Pulse</td>
+              <td class="px-4 py-3">Audio</td>
+              <td class="px-4 py-3">$ 189.900</td>
+              <td class="px-4 py-3">80</td>
+              <td class="px-4 py-3 space-x-2">
+                <button type="button" class="text-cyan-400 hover:underline">
+                  Editar
+                </button>
+                <button type="button" class="text-red-400/90 hover:underline">
+                  Eliminar
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </body>
+</html>

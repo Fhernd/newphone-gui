@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RF09 — Seguimiento de pedido · NewPhone</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body
+    class="min-h-screen bg-slate-950 bg-[radial-gradient(ellipse_at_top,_#7c3aed26,_#020617)] text-slate-100 antialiased"
+  >
+    <header
+      class="sticky top-0 z-50 border-b border-white/10 bg-slate-950/80 backdrop-blur"
+    >
+      <div
+        class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3"
+      >
+        <a href="index.html" class="text-xl font-bold"
+          ><span
+            class="bg-gradient-to-r from-cyan-400 to-fuchsia-500 bg-clip-text text-transparent"
+            >NewPhone</span
+          ></a
+        >
+        <nav class="text-sm text-slate-300">
+          <a href="historial.html" class="rounded-lg px-2 py-1 hover:bg-white/10"
+            >Historial</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-2xl px-4 py-10">
+      <p class="text-xs font-medium uppercase tracking-widest text-fuchsia-400">
+        RF09
+      </p>
+      <h1 class="text-2xl font-bold text-white">Seguimiento de pedido</h1>
+      <p class="mt-2 text-sm text-slate-400">
+        Consulta por número de pedido. Estado actual y línea de tiempo
+        (demostración).
+      </p>
+
+      <form
+        class="mt-8 flex flex-wrap gap-2"
+        onsubmit="event.preventDefault(); document.getElementById('track').classList.remove('hidden');"
+      >
+        <input
+          id="order"
+          placeholder="Ej. NP-2026-0042"
+          value="NP-2026-0042"
+          class="min-w-[200px] flex-1 rounded-lg border border-white/10 bg-slate-900/80 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-violet-500/50"
+        />
+        <button
+          type="submit"
+          class="rounded-lg bg-violet-600 px-5 py-2 text-sm font-medium text-white hover:bg-violet-500"
+        >
+          Consultar
+        </button>
+      </form>
+
+      <div id="track" class="mt-10 space-y-6">
+        <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
+          <p class="text-sm text-slate-400">Pedido</p>
+          <p class="text-lg font-semibold text-white">NP-2026-0042</p>
+          <p class="mt-1 text-sm text-cyan-300">
+            Estado actual: <strong>En tránsito</strong>
+          </p>
+          <p class="mt-2 text-xs text-slate-500">
+            Transportadora: Envío Express · Guía: CO123456789CO
+          </p>
+        </div>
+
+        <ol class="relative border-l border-white/10 pl-6">
+          <li class="mb-6 ml-1">
+            <span
+              class="absolute -left-1.5 mt-1.5 h-3 w-3 rounded-full bg-emerald-500"
+            ></span>
+            <p class="text-sm font-medium text-white">Pedido confirmado</p>
+            <p class="text-xs text-slate-500">2 abr 2026, 09:12</p>
+          </li>
+          <li class="mb-6 ml-1">
+            <span
+              class="absolute -left-1.5 mt-1.5 h-3 w-3 rounded-full bg-emerald-500"
+            ></span>
+            <p class="text-sm font-medium text-white">Preparación en bodega</p>
+            <p class="text-xs text-slate-500">2 abr 2026, 14:30</p>
+          </li>
+          <li class="mb-6 ml-1">
+            <span
+              class="absolute -left-1.5 mt-1.5 h-3 w-3 rounded-full bg-amber-400"
+            ></span>
+            <p class="text-sm font-medium text-white">En tránsito</p>
+            <p class="text-xs text-slate-500">3 abr 2026, 08:00</p>
+          </li>
+          <li class="ml-1 opacity-50">
+            <span
+              class="absolute -left-1.5 mt-1.5 h-3 w-3 rounded-full bg-slate-600"
+            ></span>
+            <p class="text-sm font-medium text-slate-300">Entregado</p>
+            <p class="text-xs text-slate-500">Pendiente</p>
+          </li>
+        </ol>
+
+        <a
+          href="whatsapp.html"
+          class="inline-block text-sm text-emerald-400 hover:underline"
+          >¿Dudas? Escríbenos por WhatsApp</a
+        >
+      </div>
+    </main>
+  </body>
+</html>

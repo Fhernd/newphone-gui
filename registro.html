@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RF01 — Registro · NewPhone</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body
+    class="min-h-screen bg-slate-950 bg-[radial-gradient(ellipse_at_top,_#4c1d9526,_#020617)] text-slate-100 antialiased"
+  >
+    <header
+      class="sticky top-0 z-50 border-b border-white/10 bg-slate-950/80 backdrop-blur"
+    >
+      <div
+        class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3"
+      >
+        <a href="index.html" class="text-xl font-bold"
+          ><span
+            class="bg-gradient-to-r from-cyan-400 to-fuchsia-500 bg-clip-text text-transparent"
+            >NewPhone</span
+          ></a
+        >
+        <nav class="flex flex-wrap gap-2 text-sm text-slate-300">
+          <a href="catalogo.html" class="rounded-lg px-2 py-1 hover:bg-white/10"
+            >Catálogo</a
+          >
+          <a href="index.html" class="rounded-lg px-2 py-1 hover:bg-white/10"
+            >Inicio</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-lg px-4 py-10">
+      <p class="text-xs font-medium uppercase tracking-widest text-cyan-400">
+        RF01
+      </p>
+      <h1 class="mt-1 text-2xl font-bold text-white">Registro de usuario</h1>
+      <p class="mt-2 text-sm text-slate-400">
+        Ingreso de datos personales y simulación de registro (sin servidor).
+      </p>
+
+      <form
+        class="mt-8 space-y-4 rounded-2xl border border-white/10 bg-white/5 p-6"
+        onsubmit="event.preventDefault(); document.getElementById('ok').classList.remove('hidden');"
+      >
+        <div>
+          <label class="block text-sm text-slate-300" for="nombre"
+            >Nombre completo</label
+          >
+          <input
+            id="nombre"
+            name="nombre"
+            required
+            autocomplete="name"
+            class="mt-1 w-full rounded-lg border border-white/10 bg-slate-900/80 px-3 py-2 text-slate-100 outline-none ring-cyan-500/50 focus:ring-2"
+          />
+        </div>
+        <div>
+          <label class="block text-sm text-slate-300" for="email"
+            >Correo electrónico</label
+          >
+          <input
+            id="email"
+            type="email"
+            name="email"
+            required
+            autocomplete="email"
+            class="mt-1 w-full rounded-lg border border-white/10 bg-slate-900/80 px-3 py-2 outline-none focus:ring-2 focus:ring-violet-500/50"
+          />
+        </div>
+        <div>
+          <label class="block text-sm text-slate-300" for="tel"
+            >Teléfono</label
+          >
+          <input
+            id="tel"
+            type="tel"
+            name="tel"
+            required
+            pattern="[0-9+\s-]{7,}"
+            placeholder="+57 300 0000000"
+            class="mt-1 w-full rounded-lg border border-white/10 bg-slate-900/80 px-3 py-2 outline-none focus:ring-2 focus:ring-fuchsia-500/50"
+          />
+        </div>
+        <div>
+          <label class="block text-sm text-slate-300" for="pass"
+            >Contraseña</label
+          >
+          <input
+            id="pass"
+            type="password"
+            name="pass"
+            required
+            minlength="8"
+            autocomplete="new-password"
+            class="mt-1 w-full rounded-lg border border-white/10 bg-slate-900/80 px-3 py-2 outline-none focus:ring-2 focus:ring-cyan-500/50"
+          />
+        </div>
+        <div>
+          <label class="block text-sm text-slate-300" for="pass2"
+            >Confirmar contraseña</label
+          >
+          <input
+            id="pass2"
+            type="password"
+            required
+            minlength="8"
+            autocomplete="new-password"
+            class="mt-1 w-full rounded-lg border border-white/10 bg-slate-900/80 px-3 py-2 outline-none focus:ring-2 focus:ring-violet-500/50"
+          />
+        </div>
+        <label class="flex items-start gap-2 text-sm text-slate-400">
+          <input type="checkbox" required class="mt-1 rounded border-white/20" />
+          Acepto tratamiento de datos personales (mockup).
+        </label>
+        <button
+          type="submit"
+          class="w-full rounded-xl bg-gradient-to-r from-cyan-500 to-violet-600 py-3 text-sm font-semibold text-white hover:brightness-110"
+        >
+          Registrarme
+        </button>
+      </form>
+
+      <div
+        id="ok"
+        class="mt-4 hidden rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-200"
+      >
+        Validación local correcta. En un sistema real se persistiría en base de
+        datos.
+      </div>
+      <p class="mt-6 text-center text-sm text-slate-500">
+        ¿Ya tienes cuenta?
+        <a href="catalogo.html" class="text-cyan-400 hover:underline"
+          >Ir al catálogo</a
+        >
+      </p>
+    </main>
+  </body>
+</html>
